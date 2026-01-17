@@ -1,13 +1,14 @@
+import pytest
 import sys
 
-if len(sys.argv) == 2:
-    system_name = sys.argv[0]
-    celsius = sys.argv[1]
-else:
-    system_name = sys.argv[0]
-    celsius = "25"
+def celsius_to_fahrenheit(c):
+    return (c * 9/5) + 32
 
-fahrenheit = (float(celsius) * 9 / 5) + 32
+if __name__ == "__main__":
 
-print(f"Celsius Temperature : {celsius} °C")
-print(f"Fahrenheit Temperature : {fahrenheit:.2f} °F")
+    if len(sys.argv) == 2:
+        celsius = float(sys.argv[1])
+    else:
+        celsius = 25.0
+
+    print("Fahrenheit:", celsius_to_fahrenheit(celsius))
